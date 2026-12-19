@@ -1,8 +1,8 @@
 <#import "../macros.ftl" as lib>
-<#if PARAMS.rid!="0">
-    <#assign questions=VARS.getFreshQuestions(PARAMS.questions?eval, PARAMS.rid?eval)>
+<#if (PARAMS.rid!"0")!="0">
+    <#assign questions=VARS.getFreshQuestions(PARAMS.questions?number, PARAMS.rid?number)>
 <#else>
-    <#assign questions=VARS.getFreshQuestions(PARAMS.questions?eval)>
+    <#assign questions=VARS.getFreshQuestions(PARAMS.questions?number)>
 </#if>
 <#assign FORUM=TOOL.analyzeDiscussions(questions)>
 <#list FORUM as diz>
