@@ -147,6 +147,7 @@ public class FMUtils implements Configurable {
 //        beansWrapper.setSimpleMapWrapper(true); // rids off hashCode etc from ?keys
 
         config = new Configuration();
+        config.setNewBuiltinClassResolver(TemplateClassResolver.ALLOWS_NOTHING_RESOLVER);
         config.setTemplateExceptionHandler(exceptionHandler);
         config.setTemplateUpdateDelay(prefs.getInt(PREF_TEMPLATE_UPDATE_INTERVAL, 5));
         config.setDefaultEncoding("UTF-8");
