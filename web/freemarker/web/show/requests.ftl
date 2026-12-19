@@ -84,10 +84,12 @@
         </tr>
         <tr>
             <td>Typ požadavku</td>
-            <#if PARAMS.categoryPosition??>
-                <#assign defaultCategory=CATEGORIES[PARAMS.categoryPosition?eval]>
-            <#else>
-                <#assign defaultCategory="Hlášení chyby">
+            <#assign defaultCategory="Hlášení chyby">
+            <#if PARAMS.categoryPosition?? && PARAMS.categoryPosition?string?matches("^[0-9]+$")>
+                <#assign catIdx=PARAMS.categoryPosition?number>
+                <#if catIdx < CATEGORIES?size>
+                    <#assign defaultCategory=CATEGORIES[catIdx]>
+                </#if>
             </#if>
             <td>
                 <select name="category">
