@@ -100,7 +100,7 @@
         <@lib.showPoll CHILDREN.poll[index], url+"#inlinepoll-"+index />
         <#assign dummy=CHILDREN.poll.set(index, "UNDEF")>
     <#elseif item.type=="video">
-        <#assign index = item.value?eval>
+        <#assign index = item.value?number>
         <div id="inlinevideo-${index}" style="text-align: center">
             <b>${TOOL.childName(CHILDREN.video[index])}</b>
             <@lib.showVideoPlayer CHILDREN.video[index], 300, 300, (USER?? && TOOL.permissionsFor(USER,RELATION).canModify()) />
