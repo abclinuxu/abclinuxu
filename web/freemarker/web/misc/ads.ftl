@@ -53,7 +53,7 @@
         <tr style="font-size:small;">
             <td colspan="3">&nbsp;</td>
             <td>
-                <#--Kódy: ${TOOL.xpathValue(ad.child.data, "count(//code)")?eval}-->
+                <#--Kódy: ${TOOL.xpathValue(ad.child.data, "count(//code)")?number}-->
                 <#assign codeid=0>
                 <#macro code>
                     <li><a href="${URL.noPrefix("/EditAdvertisement?action=showCode&amp;rid="+thisad.id+"&amp;code="+codeid)}">${.node.@name}</a> (${.node.variants?children?size})
