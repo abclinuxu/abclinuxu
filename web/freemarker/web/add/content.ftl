@@ -14,11 +14,7 @@ pak však potřebuje podporu programátora, který připraví data.</p>
 <#if PREVIEW?? && content != "UNDEFINED">
     <fieldset>
         <legend>Náhled</legend>
-        <#if (PARAMS.execute!"no")!="yes">
             ${content}
-        <#else>
-            ${content?interpret}
-        </#if>
     </fieldset>
 </#if>
 
