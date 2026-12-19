@@ -904,7 +904,7 @@
                 | správce:&nbsp;<@showUserFromId item.owner />
                 <#if diz??>| <@lib.showCommentsInListing diz, "CZ_SHORT", "/akce" /></#if>
                 | Přečteno:&nbsp;<@showCounter item, "read"/>&times; |
-                <a href="${relation.url!("/akce/"+relation.id)}?action=participants">Účastníků:&nbsp;${regs?eval}</a>
+                <a href="${relation.url!("/akce/"+relation.id)}?action=participants">Účastníků:&nbsp;${regs?number}</a>
             </p>
             <#if showManagement>
                 <div>
