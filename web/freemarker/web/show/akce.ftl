@@ -108,11 +108,11 @@
     </div>
 </#if>
 
-<#assign regs=TOOL.xpathValue(ITEM.data, "count(//registrations/registration)")>
+<#assign regs=TOOL.xpathValue(ITEM.data, "count(//registrations/registration)")?number>
 <p>
     <b>Účast potvrdilo:</b>
-        <#if regs?eval gt 0>
-            <a href="?action=participants">${regs?eval} uživatelů</a>
+        <#if regs gt 0>
+            <a href="?action=participants">${regs} uživatelů</a>
         <#else>
             zatím bohužel nikdo
         </#if>
