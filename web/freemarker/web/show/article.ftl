@@ -93,7 +93,7 @@
 <#list items as item>
     <#if item.type == "text">${item.value}
     <#elseif item.type == "poll">
-        <#assign index = item.value?eval>
+        <#assign index = item.value?number>
         <a id="inlinepoll-${index}"></a>
         <#assign url = URL.url(RELATION)>
         <#if PAGE??><#assign url=url+"?page="+PAGE></#if>
