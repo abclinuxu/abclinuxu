@@ -94,7 +94,7 @@
             <#assign single_mode=true>
         </#if>
     </#if>
-    <@lib.showForum forum_rid?eval, VARS.defaultSizes.question, false, true, false, single_mode />
+    <@lib.showForum forum_rid?number, VARS.defaultSizes.question, false, true, false, single_mode />
 </#if>
 
 <#assign FEEDS = VARS.getSubportalFeeds(USER!,RELATION.id)>
