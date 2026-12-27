@@ -19,12 +19,14 @@
 
     <div class="s_nadpis">Nejoblíbenější nové desktopy</div>
     <div class="s_sekce" align="center">
+      <#if VARS.recentMostPopularDesktops?? && VARS.recentMostPopularDesktops?has_content>
         <#list TOOL.sublist(VARS.recentMostPopularDesktops.keySet(), 0, 3) as rel>
             <@lib.showTopDesktop rel />
             <#if rel_index == 0>
                  <@lib.advertisement id="square" />
             </#if>
         </#list>
+      </#if>
     </div>
     <div class="s_nadpis">Nejprohlíženější nové desktopy</div>
     <div class="s_sekce" align="center">
